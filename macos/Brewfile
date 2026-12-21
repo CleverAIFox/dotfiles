@@ -1,0 +1,29 @@
+# 맥 설치 목록 — 2026-12-21 수정본
+# 적용: brew bundle --file ./Brewfile
+# 확인: brew bundle check --file ./Brewfile   (여기 없는데 깔린 것: brew bundle cleanup --file ./Brewfile, 지우지는 않고 목록만)
+# 원칙: 저장소마다 버전을 고정할 것(Python, Java, Node, pnpm, uv, Terraform)은 mise로, 컴퓨터에 하나면 되는 것은 여기로.
+
+# ── 명령줄 도구 (C-2) ──
+brew "git"          # B1 맥 기본 git보다 최신
+brew "gh"           # B2 GitHub CLI
+brew "mise"         # B3 언어·도구 버전 관리
+brew "just"         # B4 명령 단일 진입점
+brew "pre-commit"   # B5 커밋 전 검사
+brew "chezmoi"      # B6 집 폴더 설정 관리. 원본은 이 저장소(home/), 구조는 docs/adr/0001
+brew "awscli"       # B7 2.32 이상이어야 aws login 가능
+brew "jq"           # B8 JSON 가공
+brew "bash"         # B10 macOS 기본 bash는 3.2라 연관 배열(declare -A)이 없다. 하토르 tools/*.sh가 bash 4+를 쓴다
+brew "ffmpeg"       # B11 하토르 오디오 디코더와 그 시험이 쓴다
+brew "graphviz"     # B9 하토르 제안서 그림 렌더러(dot). 판은 하토르 RENDERERS 못과 맞아야 한다 (D-0483)
+
+# ── 앱 (C-3) ──
+cask "ghostty"                  # A1 터미널
+cask "orbstack"                 # A2 컨테이너 실행 (Docker Desktop 대신)
+cask "visual-studio-code"       # A3 IDE. 코딩 에이전트는 Claude Code로 일원화(2026-12-21 Kiro 제거)
+cask "claude-code"              # A4 코딩 에이전트 CLI (stable 채널)
+cask "google-chrome"            # A5
+cask "obsidian"                 # A6 볼트 보기
+cask "font-d2coding-nerd-font"  # A8 한글 고정폭 코딩 글꼴
+
+# 설치하지 않음: docker-desktop, kiro(Claude Code로 일원화), ollama(검증 Agent 비교 단계), rectangle, 한글
+# MS Office는 SSD의 맥용 설치 파일로 손으로 설치 (볼륨 라이선스)

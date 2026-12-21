@@ -1,0 +1,4 @@
+# 윈도우 보조기는 개발하지 않으므로 개발 도구 설정을 놓지 않는다.
+{{ if eq .chezmoi.os "windows" }}
+.config/mise
+{{ end }}

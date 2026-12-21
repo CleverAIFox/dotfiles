@@ -1,0 +1,12 @@
+# mise 전역 기본값 — 2026-12-06 수정본 (최신 안정판 기준으로 재확인)
+# 위치: ~/.config/mise/config.toml. chezmoi가 이 파일을 그 자리에 놓는다(chezmoi apply).
+# 저장소 안의 mise.toml이 있으면 그쪽이 우선한다. 여기는 저장소 밖에서 쓸 기본값이다.
+# 적용: mise install   확인: mise ls
+
+[tools]
+python = "3.15"        # R1 3.15 (2026-10-09 출시). 라이브러리가 3.15를 아직 지원하지 않는 저장소만 그 저장소의 mise.toml에서 3.14로 고정
+java = "temurin-25"    # R2 LTS. 최신 27은 6개월만 지원하는 비 LTS라 일부러 제외
+node = "26"            # R3 Active LTS (2029-04까지)
+pnpm = "latest"        # R4 Node 최신판은 corepack을 기본 포함하지 않음
+uv = "latest"          # R5 Python 패키지 관리
+terraform = "1.17"     # R6 1.17.0 (2026-10-21 출시)
