@@ -1,15 +1,11 @@
 # yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
 #
-# 윈도우 보조기(Legion Y540) 세팅 — 2026-12-04 수정본
+# 윈도우 세팅 — 2026-12-22 수정본 (검증한 판: Windows 11 26H2, winget 1.29)
 # 역할: 보조기. 개발하지 않음 → 개발자 모드, 긴 경로, WSL은 넣지 않음.
+# 다른 윈도우 기기(새 데스크톱 등)에도 그대로 쓴다. Lenovo Vantage는 Lenovo 기기가 아니면 설치만 실패하고 나머지는 적용된다.
 #
-# 관리자 PowerShell에서:
-#   1) Install-Module Microsoft.WinGet.DSC -Force
-#   2) winget configure validate -f windows.winget   (문법 확인)
-#   3) winget configure -f windows.winget            (적용, 동의 물으면 y)
-#   4) winget configure test -f windows.winget       (지금 상태가 파일과 맞는지 확인)
-#
-# 이 파일에 없는 설정은 windows-checklist.md, 기본 앱 제거는 remove-apps.ps1.
+# 적용 순서와 손 설정은 windows-checklist.md. 기본 앱 제거는 remove-apps.ps1.
+# DSC 모듈은 winget configure가 처음 적용할 때 자동으로 받는다(Install-Module 불필요).
 properties:
   configurationVersion: 0.2.0
   resources:
@@ -243,4 +239,22 @@ properties:
         allowPrerelease: true
       settings:
         id: Obsidian.Obsidian
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: git
+      directives:
+        description: Git (볼트·dotfiles 받기)
+        allowPrerelease: true
+      settings:
+        id: Git.Git
+        source: winget
+
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: gh
+      directives:
+        description: GitHub CLI (로그인·저장소 받기)
+        allowPrerelease: true
+      settings:
+        id: GitHub.cli
         source: winget
