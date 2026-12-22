@@ -4,7 +4,7 @@ set -euo pipefail
 
 # 병합 방식: 스쿼시만, PR 제목이 커밋 제목, 자동 병합 허용, 병합 후 브랜치 삭제
 gh repo edit \
-  --description "맥·윈도우 설정을 코드로 관리하는 저장소. 포맷 뒤 한 번에 복구한다" \
+  --description "포맷 뒤 한 번에 복구하는 맥·윈도우 설정 코드" \
   --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false \
   --enable-auto-merge --delete-branch-on-merge --enable-wiki=false
 gh api -X PATCH 'repos/{owner}/{repo}' \

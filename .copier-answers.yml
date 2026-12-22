@@ -1,7 +1,7 @@
 # Copier가 관리하는 파일. 손으로 고치지 않는다.
 _commit: v0.6.0
 _src_path: https://github.com/CleverAIFox/aind.git
-description: 맥·윈도우 설정을 코드로 관리하는 저장소. 포맷 뒤 한 번에 복구한다
+description: 포맷 뒤 한 번에 복구하는 맥·윈도우 설정 코드
 kind: code
 languages: []
 license: MIT
