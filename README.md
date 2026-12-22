@@ -1,6 +1,6 @@
 # dotfiles
 
-포맷 뒤 한 번에 복구하는 맥·윈도우 설정 코드
+맥·윈도우 설정을 코드로 관리하는 저장소. 포맷 뒤 한 번에 복구한다
 
 ## 구조
 
@@ -14,36 +14,37 @@
 
 ## 설치
 
-### 맥(포맷 직후)
+포맷 직후 저장소를 받는 데까지만 여기 적는다. 그다음 순서, 손으로 할 설정, 끝 판정은 체크리스트 하나에 있다.
+
+### 맥
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew install gh chezmoi
 gh auth login
 chezmoi init --source ~/dev/dotfiles --apply CleverAIFox
-cd ~/dev/dotfiles
-brew bundle --file macos/Brewfile
-bash macos/macos-settings.sh
-just setup
 ```
 
-`chezmoi init`은 이 저장소를 `~/dev/dotfiles`에 받고 `home/`의 파일을 집 폴더에 놓는다. 이후 chezmoi는 이 폴더를 원본으로 쓴다.
+`chezmoi init`은 이 저장소를 `~/dev/dotfiles`에 받고 `home/`의 파일을 집 폴더에 놓는다. 이후 chezmoi는 이 폴더를 원본으로 쓴다. 다음은 [macos/mac-checklist.md](macos/mac-checklist.md).
 
-### 윈도우 보조기
+### 윈도우
 
 관리자 PowerShell에서:
 
 ```powershell
-winget install GitHub.cli Git.Git
-gh auth login
-gh repo clone CleverAIFox/dotfiles
-cd dotfiles\windows
-Install-Module Microsoft.WinGet.DSC -Force
-winget configure -f windows.winget
-powershell -ExecutionPolicy Bypass -File .\remove-apps.ps1
+winget install --id GitHub.cli -e
+winget install --id Git.Git -e
 ```
 
-`remove-apps.ps1`은 기본이 미리 보기다. 실제로 지우려면 `-Apply`를 붙인다.
+PowerShell을 새로 연 뒤(경로 반영):
+
+```powershell
+gh auth login
+New-Item -ItemType Directory -Force "$HOME\dev" | Out-Null
+gh repo clone CleverAIFox/dotfiles "$HOME\dev\dotfiles"
+```
+
+다음은 [windows/windows-checklist.md](windows/windows-checklist.md).
 
 ## 사용법
 
@@ -53,6 +54,7 @@ powershell -ExecutionPolicy Bypass -File .\remove-apps.ps1
 | `brew bundle check --file macos/Brewfile` | 설치 목록과 실제 설치가 맞는지 확인 |
 | `chezmoi diff` | 집 폴더 파일과 `home/`의 차이 |
 | `winget configure test -f windows\windows.winget` | 윈도우 설정이 파일과 맞는지 확인 |
+| `bash macos/check-manual.sh` / `windows\check-manual.ps1` | 손 설정 확인 |
 | `just check` | 커밋 전 검사 전체 실행 |
 | `just ship "docs: 무엇을 했나"` | 브랜치 생성 → 커밋 → PR → CI 통과 시 자동 병합 |
 | `just sync` | 병합 뒤 main 최신화, 지워진 브랜치 정리 |
