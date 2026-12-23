@@ -27,6 +27,7 @@ README의 맥 절차(Homebrew, gh 로그인, chezmoi로 저장소 받기)를 끝
 brew bundle --file macos/Brewfile
 mise install
 just setup
+just hermes
 ```
 
 | ID | 파일 | 내용 |
@@ -34,6 +35,7 @@ just setup
 | B1–B11 | `macos/Brewfile` | 명령줄 도구 |
 | A1–A8 | `macos/Brewfile` | 앱 |
 | R1–R6 | `home/dot_config/mise/config.toml` | 언어·도구 판 |
+| E1 | `justfile`의 `hermes` | Hermes Agent CLI 설치, `~/dev`의 aind·dotfiles·maat·vault를 `hermes skills trust`로 신뢰 등록 |
 
 ## 2. 손 설정 (스크립트 전)
 
@@ -72,6 +74,7 @@ bash macos/macos-settings.sh
 | H9 | 앱이 권한을 물으면 그때 필요한 것만 허용한다. 전체 디스크 접근은 아무 앱에도 주지 않는다 | 개인정보 보호 | Privacy & Security | 처음 실행할 때 묻는다 |
 | H10 | Microsoft Office를 SSD의 맥용 설치 파일로 설치하고 인증한다. 키는 문서에 적지 않는다 | — | — | 볼륨 라이선스라 brew로 설치하지 않는다 |
 | H12 | `claude`를 실행해 로그인한다 | — | — | 계정 로그인 |
+| H17 | `hermes setup`으로 모델과 키를 설정한다(E1 다음). 키는 문서에 적지 않는다 | — | — | 계정·키 입력 |
 | H13 | `aws login`으로 로그인한다. AWS CLI 2.32 이상이어야 한다 | — | — | 계정 번호는 어디에도 붙여 넣지 않는다 |
 | H16 | 로그인 항목에서 쓰지 않는 앱을 끈다 | 로그인 항목 | Login Items | 앱을 깔 때마다 늘어난다 |
 
