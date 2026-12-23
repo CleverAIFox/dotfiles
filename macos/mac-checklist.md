@@ -39,12 +39,12 @@ just setup
 
 | ID | 할 일 | 검색어(한) | 검색어(영) | 왜 손으로 |
 | --- | --- | --- | --- | --- |
-| H1 | Apple 계정 로그인 | Apple 계정 | Apple Account | 로그인은 사람이 한다 |
+| H1 | Apple 계정 로그인 | Apple 계정 | Apple Account | 로그인은 사람이 한다. macOS 27에서 MobileMeAccounts로 확인 불가라 화면에서 본다 |
 | H2 | FileVault 켜기. 복구 키는 Apple 계정에 맡기지 말고 비밀번호 관리자에 둔다. 저장소·볼트에는 절대 넣지 않는다 | FileVault | FileVault | 켜는 순간 복구 키가 나온다 |
 | H3 | Touch ID 지문 등록. 잠금 해제와 암호 자동 입력에 쓴다 | Touch ID | Touch ID | 지문은 사람이 댄다 |
 | H4 | 화면 보호기가 시작되거나 화면이 꺼지면 **즉시** 암호를 요구하게 한다 | 잠금 화면 | Lock Screen | 명령은 관리자 암호를 명령줄에 평문으로 넣어야 한다(`sysadminctl -screenLock … -password`) |
-| H5 | 나의 Mac 찾기 켜기 | 나의 Mac 찾기 | Find My Mac | 계정 인증이 필요하다 |
-| H7 | 자동 업데이트에서 "보안 응답 및 시스템 파일 설치"를 포함해 모두 켠다 | 자동 업데이트 | Automatic Updates | 판마다 키 반영이 달라 화면에서 켜고 명령으로 확인한다 |
+| H5 | 나의 Mac 찾기를 꺼 둔다(사용자 결정: 집에서만 사용) | 나의 Mac 찾기 | Find My Mac | 끄면 활성화 잠금도 꺼져 도난 시 초기화를 막지 못함 |
+| H7 | 자동 업데이트에서 "보안 응답 및 시스템 파일 설치"를 포함해 모두 켠다 | 자동 업데이트 | Automatic Updates | 판마다 키 반영이 달라 화면에서 켠다. 자동 확인은 명령으로, "보안 응답 및 시스템 파일 설치"는 화면에서 확인한다 |
 | H8 | 입력 소스에 한국어 2벌식을 추가하고 Caps Lock으로 한/영 전환 | 입력 소스 | Input Sources | 입력 소스 목록은 defaults로 쓰면 꼬인다 |
 
 ## 3. 스크립트 (자동)
@@ -86,7 +86,7 @@ chezmoi diff
 ```
 
 - 앞의 넷은 **틀림 0개** 또는 정상 종료여야 한다. `chezmoi diff`는 출력이 비어 있어야 한다.
-- `check-manual.sh`의 **눈** 줄(H6, H9, H12, H16)은 화면에서 본다.
+- `check-manual.sh`의 **눈** 줄(H1, H5, H6, H7, H9, H12, H16)은 화면에서 본다.
 - H11(gh 로그인)은 README 단계에서 이미 했다. 만료되는 토큰을 쓰고, git 자격 증명 도우미로 gh를 쓰겠냐고 물으면 Yes였는지 여기서 확인된다.
 - `check-manual.sh`는 H14(SIP)와 H15(Gatekeeper)도 확인한다. 둘 다 기본으로 켜져 있으니 할 일은 없고, 꺼져 있으면 무언가 잘못된 것이다.
 
