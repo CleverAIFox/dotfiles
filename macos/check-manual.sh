@@ -15,13 +15,14 @@ VERIFIED_MAJOR=27
 cur="$(sw_vers -productVersion)"
 if [ "${cur%%.*}" = "$VERIFIED_MAJOR" ]; then ok "H0 macOS $cur (검증한 판 $VERIFIED_MAJOR.x)"; else bad "H0 macOS $cur — 검증한 판 $VERIFIED_MAJOR.x와 다름. 체크리스트의 '판이 바뀌었을 때' 절차를 따른다"; fi
 
-chk H1  "Apple 계정 로그인"            bash -c 'defaults read MobileMeAccounts Accounts | grep -q AccountID'   # 실기 검증 전
+eye "H1  Apple 계정에 로그인돼 있는지(macOS 27에서 MobileMeAccounts로 확인 불가)"
 chk H2  "FileVault 켜짐"               bash -c 'fdesetup status | grep -q "FileVault is On"'
-chk H3  "Touch ID 지문 1개 이상"        bash -c 'bioutil -c | grep -Eq "[1-9][0-9]* biometric"'            # 실기 검증 전
+chk H3  "Touch ID 지문 1개 이상"        bash -c 'bioutil -c | grep -Eq "[1-9][0-9]* biometric"'
 chk H4  "잠자기·화면 보호기 후 즉시 암호" bash -c 'sysadminctl -screenLock status 2>&1 | grep -q "screenLock delay is immediate"'
-chk H5  "나의 Mac 찾기 켜짐"            nvram fmm-mobileme-token-FMM                                       # 실기 검증 전
+eye "H5  나의 Mac 찾기 — 꺼져 있으면 정상(사용자 결정)"
 eye "H6  충전 한도 80% — 메뉴 막대 배터리에 '한도까지 충전됨'이 보이는지"
-chk H7  "자동 업데이트(보안 응답·시스템 파일)" bash -c 'for k in AutomaticCheckEnabled AutomaticDownload CriticalUpdateInstall ConfigDataInstall; do [ "$(defaults read /Library/Preferences/com.apple.SoftwareUpdate $k)" = 1 ] || exit 1; done'  # 실기 검증 전
+chk H7  "자동 업데이트 확인 켜짐"        bash -c 'softwareupdate --schedule | grep -q "turned on"'
+eye "H7  자동 업데이트의 \"보안 응답 및 시스템 파일 설치\"가 켜져 있는지"
 chk H8  "한국어 2벌식 입력 소스"         bash -c 'defaults read com.apple.HIToolbox AppleEnabledInputSources | grep -q 2SetKorean'
 eye "H9  개인정보 보호 > 전체 디스크 접근 목록에 터미널·에디터가 없는지"
 chk H10 "Microsoft Office 설치"        test -d "/Applications/Microsoft Word.app"
