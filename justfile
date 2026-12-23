@@ -47,6 +47,26 @@ renovate:
     gh workflow run renovate.yml -R "$tpl" -f repo="$repo"
     echo "$tpl 에서 $repo 대상 Renovate를 시작했습니다. 진행: gh run list -R $tpl --workflow renovate.yml --limit 1"
 
+# 설치 방법: https://hermesagent.com/docs/getting-started/installation
+# 신뢰 등록: https://hermesagent.com/docs/user-guide/features/skills ("Trusting a project")
+# 모델·키 설정은 뒤에 `hermes setup`으로 직접 한다(체크리스트 H17).
+# Hermes Agent CLI 설치(없을 때만)와 ~/dev 저장소 Skill 신뢰 등록
+hermes:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export PATH="$HOME/.local/bin:$PATH"
+    if ! command -v hermes >/dev/null; then
+        curl -fsSL https://hermesagent.com/install.sh | bash -s -- --skip-setup
+    fi
+    for r in aind dotfiles maat vault; do
+        d="$HOME/dev/$r"
+        if [[ -d "$d/.git" ]]; then
+            hermes skills trust "$d"
+        else
+            echo "건너뜀: $d 가 없습니다."
+        fi
+    done
+
 # 병합 뒤 main 최신화, 원격에서 지워진 로컬 브랜치 삭제
 sync:
     #!/usr/bin/env bash
