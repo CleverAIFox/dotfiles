@@ -1,0 +1,19 @@
+#!/bin/bash
+# chezmoi modify_ 스크립트. 지금의 ~/.claude/settings.json을 표준 입력으로 받아 새 내용을 표준 출력으로 낸다.
+# 이름 끝의 .tmpl은 check-json 훅이 이 셸 스크립트를 JSON으로 읽지 않게 하려는 것이다. 템플릿 문법은 쓰지 않는다.
+# instructionFiles 키 하나만 고정하고 나머지 키와 순서는 그대로 둔다. Claude Code가 /config로 쓰는 다른 키는 건드리지 않는다.
+# 근거(2026-12-24 확인): https://code.claude.com/docs/en/memory#choose-which-instruction-files-load
+#   https://code.claude.com/docs/en/settings-reference#pluginconfigs (사용자 설정에서만 읽힌다, v2.1.277 이상)
+set -euo pipefail
+filter='.pluginConfigs["cc-plugin-agents-md@builtin"].options.instructionFiles'
+want='claude-md-or-agents-md'
+# 끝 줄바꿈까지 그대로 두려고 표지 글자를 붙여 읽는다.
+cur="$(cat; printf x)"
+cur="${cur%x}"
+[[ -n "${cur//[[:space:]]/}" ]] || cur='{}'
+if [[ "$(printf '%s' "$cur" | jq -r "$filter // empty")" == "$want" ]]; then
+    # 이미 맞으면 글자 하나 바꾸지 않는다(chezmoi diff가 비게).
+    printf '%s' "$cur"
+else
+    printf '%s' "$cur" | jq --arg v "$want" "$filter = \$v"
+fi
