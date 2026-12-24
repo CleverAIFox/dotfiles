@@ -3,4 +3,5 @@
 .config/mise
 .zshrc
 .zprofile
+.claude/settings.json
 {{ end }}
