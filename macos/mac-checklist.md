@@ -43,12 +43,12 @@ just hermes
 
 | ID | 할 일 | 검색어(한) | 검색어(영) | 왜 손으로 |
 | --- | --- | --- | --- | --- |
-| H1 | Apple 계정 로그인 | Apple 계정 | Apple Account | 로그인은 사람이 한다. macOS 27에서 MobileMeAccounts로 확인 불가라 화면에서 본다 |
+| H1 | Apple 계정 로그인 | Apple 계정 | Apple Account | 로그인은 사람이 한다. 확인도 화면에서 한다: macOS 27에서 MobileMeAccounts가 없어졌고, 남은 단서(`com.apple.cloud.quota`의 altDSID)는 공식 문서에 없다 |
 | H2 | FileVault 켜기. 복구 키는 Apple 계정에 맡기지 말고 비밀번호 관리자에 둔다. 저장소·볼트에는 절대 넣지 않는다 | FileVault | FileVault | 켜는 순간 복구 키가 나온다 |
 | H3 | Touch ID 지문 등록. 잠금 해제와 암호 자동 입력에 쓴다 | Touch ID | Touch ID | 지문은 사람이 댄다 |
 | H4 | 화면 보호기가 시작되거나 화면이 꺼지면 **즉시** 암호를 요구하게 한다 | 잠금 화면 | Lock Screen | 명령은 관리자 암호를 명령줄에 평문으로 넣어야 한다(`sysadminctl -screenLock … -password`) |
-| H5 | 나의 Mac 찾기를 꺼 둔다(사용자 결정: 집에서만 사용) | 나의 Mac 찾기 | Find My Mac | 끄면 활성화 잠금도 꺼져 도난 시 초기화를 막지 못함 |
-| H7 | 자동 업데이트에서 "보안 응답 및 시스템 파일 설치"를 포함해 모두 켠다 | 자동 업데이트 | Automatic Updates | 판마다 키 반영이 달라 화면에서 켠다. 자동 확인은 명령으로, "보안 응답 및 시스템 파일 설치"는 화면에서 확인한다 |
+| H5 | 나의 Mac 찾기를 꺼 둔다(사용자 결정: 집에서만 사용) | 나의 Mac 찾기 | Find My Mac | 끄면 활성화 잠금도 꺼져 도난 시 초기화를 막지 못함. 확인은 nvram 토큰(공식 문서에 없음)이라 틀려도 경고만 낸다 |
+| H7 | 자동 업데이트에서 "보안 응답 및 시스템 파일 설치"를 포함해 모두 켠다 | 자동 업데이트 | Automatic Updates | 판마다 키 반영이 달라 화면에서 켠다. 확인은 명령으로 한다(`com.apple.SoftwareUpdate`의 네 키) |
 | H8 | 입력 소스에 한국어 2벌식을 추가하고 Caps Lock으로 한/영 전환 | 입력 소스 | Input Sources | 입력 소스 목록은 defaults로 쓰면 꼬인다 |
 
 ## 3. 스크립트 (자동)
@@ -72,26 +72,27 @@ bash macos/macos-settings.sh
 
 | ID | 할 일 | 검색어(한) | 검색어(영) | 판 조건·주의 |
 | --- | --- | --- | --- | --- |
-| H6 | 충전 한도 80% (배터리 > 충전 옆 ⓘ) | 배터리 | Charge Limit | macOS 26.4 이상, Apple 실리콘. 정확도 보정을 위해 가끔 100%까지 충전하는 건 정상이다 |
-| H9 | 앱이 권한을 물으면 그때 필요한 것만 허용한다. 전체 디스크 접근은 아무 앱에도 주지 않는다 | 개인정보 보호 | Privacy & Security | 처음 실행할 때 묻는다 |
+| H6 | 충전 한도 80% (배터리 > 충전 옆 ⓘ) | 배터리 | Charge Limit | macOS 26.4 이상, Apple 실리콘. 정확도 보정을 위해 가끔 100%까지 충전하는 건 정상이다. 확인은 powerd 충전 정책(공식 문서에 없음)이라 틀려도 경고만 낸다 |
+| H9 | 앱이 권한을 물으면 그때 필요한 것만 허용한다. 전체 디스크 접근은 아무 앱에도 주지 않는다 | 개인정보 보호 | Privacy & Security | 처음 실행할 때 묻는다. 확인은 화면에서 한다: 목록(TCC.db)을 명령으로 읽으려면 터미널에 전체 디스크 접근을 줘야 한다 |
 | H10 | Microsoft Office를 SSD의 맥용 설치 파일로 설치하고 인증한다. 키는 문서에 적지 않는다 | — | — | 볼륨 라이선스라 brew로 설치하지 않는다 |
 | H12 | `claude`를 실행해 로그인한다 | — | — | 계정 로그인 |
 | H17 | `hermes setup`으로 모델과 키를 설정한다(E1 다음). 모델 제공자를 직접 지정한다(중국 모델 제외). API 키는 키체인에만 둔다 | — | — | 계정·키 입력 |
 | H13 | `aws login`으로 로그인한다. AWS CLI 2.32 이상이어야 한다 | — | — | 계정 번호는 어디에도 붙여 넣지 않는다 |
-| H16 | 로그인 항목에서 쓰지 않는 앱을 끈다 | 로그인 항목 | Login Items | 앱을 깔 때마다 늘어난다 |
+| H16 | 로그인 항목에서 쓰지 않는 앱을 끈다. 켜 둘 것은 `macos/login-items.txt`에 적는다 | 로그인 항목 | Login Items | 앱을 깔 때마다 늘어난다. 목록 밖 항목이 켜져 있으면 틀림 |
 
 ## 5. 확인 (끝 판정)
 
 ```bash
 bash macos/macos-settings.sh check
-bash macos/check-manual.sh
+just check-mac
 brew bundle check --file macos/Brewfile
 mise ls
 chezmoi diff
 ```
 
 - 앞의 넷은 **틀림 0개** 또는 정상 종료여야 한다. `chezmoi diff`는 출력이 비어 있어야 한다.
-- `check-manual.sh`의 **눈** 줄(H1, H5, H6, H7, H9, H12, H16)은 화면에서 본다.
+- `just check-mac`은 `check-manual.sh`를 돌린다. **눈** 줄(H1, H9)은 화면에서 보고 물으면 y로 답한다. 틀림 0개이고 y면 #4의 맥 체크박스를 체크한다.
+- **경고** 줄(H5, H6)은 공식 문서에 없는 방법이라 실패로 세지 않는다. 경고가 나오면 화면에서 확인한다.
 - H11(gh 로그인)은 README 단계에서 이미 했다. 만료되는 토큰을 쓰고, git 자격 증명 도우미로 gh를 쓰겠냐고 물으면 Yes였는지 여기서 확인된다.
 - `check-manual.sh`는 H14(SIP)와 H15(Gatekeeper)도 확인한다. 둘 다 기본으로 켜져 있으니 할 일은 없고, 꺼져 있으면 무언가 잘못된 것이다.
 
