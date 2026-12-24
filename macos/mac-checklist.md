@@ -37,7 +37,7 @@ just hermes
 | R1–R6 | `home/dot_config/mise/config.toml` | 언어·도구 판 |
 | Z1 | `home/dot_zshrc`, `home/dot_zprofile` | zsh 설정. `~/.local/bin` PATH 줄이 있어 Hermes 설치 스크립트가 rc를 고치지 않는다 |
 | Z2 | `home/dot_claude/modify_settings.json.tmpl` | `~/.claude/settings.json`에서 `instructionFiles`(`claude-md-or-agents-md`) 키 하나만 고정. 나머지 키는 그대로 둔다 |
-| E1 | `justfile`의 `hermes` | Hermes Agent CLI를 고정한 판으로 설치(브라우저·컴퓨터 사용 드라이버 제외), 플러그인 자동 업데이트 끄기, `~/dev`의 aind·dotfiles·maat·vault를 `hermes skills trust`로 신뢰 등록. `just hermes`는 `chezmoi apply` 뒤에 한다 |
+| E1 | `project.just`의 `hermes` | Hermes Agent CLI를 고정한 판으로 설치(브라우저·컴퓨터 사용 드라이버 제외), 함께 깔린 기본 플러그인 google·hermes-mobile-app-connector·qqbot·weixin 제거, 플러그인 자동 업데이트 끄기, `hermes curator pause`로 Skill 자동 정리 멈춤, `~/dev`의 aind·dotfiles·maat·vault를 `hermes skills trust`로 신뢰 등록. `just hermes`는 `chezmoi apply` 뒤에 한다 |
 
 ## 2. 손 설정 (스크립트 전)
 
