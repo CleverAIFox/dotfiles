@@ -1,0 +1,3 @@
+# H16 로그인 항목 허용 목록. check-manual.sh가 sfltool dumpbtm에서 "켜짐+허용"인 항목을 이 목록과 비교한다.
+# 한 줄에 Identifier 하나(sfltool dumpbtm의 Identifier 값). 2026-12-24 사용자 결정.
+8.com.microsoft.update.agent

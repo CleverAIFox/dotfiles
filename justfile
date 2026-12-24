@@ -88,6 +88,23 @@ hermes:
         fi
     done
 
+# 맥 끝 판정: check-manual.sh가 틀림 0개이고 H1·H9를 화면에서 확인했으면 #4의 맥 체크박스를 체크한다
+check-mac:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    bash macos/check-manual.sh || { echo "틀림이 있어 #4를 체크하지 않습니다."; exit 1; }
+    read -r -p "H1(Apple 계정 로그인)과 H9(전체 디스크 접근 목록이 빔)를 화면에서 확인했나요? [y/N] " ok
+    [[ "$ok" == "y" ]] || { echo "#4를 체크하지 않습니다."; exit 1; }
+    box="지금 맥에서 \`bash macos/check-manual.sh\` 실행"
+    body="$(gh issue view 4 --json body --jq .body)"
+    new="${body/"- [ ] $box"/"- [x] $box"}"
+    if [[ "$new" == "$body" ]]; then
+        echo "#4의 맥 체크박스가 이미 체크돼 있거나 찾지 못했습니다."
+    else
+        gh issue edit 4 --body "$new" >/dev/null
+        echo "#4의 맥 체크박스를 체크했습니다."
+    fi
+
 # 병합 뒤 main 최신화, 원격에서 지워진 로컬 브랜치 삭제
 sync:
     #!/usr/bin/env bash
