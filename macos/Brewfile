@@ -19,11 +19,11 @@ brew "graphviz"     # B9 하토르 제안서 그림 렌더러(dot). 판은 하�
 # ── 앱 (C-3) ──
 cask "ghostty"                  # A1 터미널
 cask "orbstack"                 # A2 컨테이너 실행 (Docker Desktop 대신)
-cask "visual-studio-code"       # A3 IDE. 코딩 에이전트는 Claude Code로 일원화(2026-12-21 Kiro 제거)
+cask "visual-studio-code"       # A3 IDE. 코딩 에이전트는 Claude Code로 일원화
 cask "claude-code"              # A4 코딩 에이전트 CLI (stable 채널)
 cask "google-chrome"            # A5
 cask "obsidian"                 # A6 볼트 보기
 cask "font-d2coding-nerd-font"  # A8 한글 고정폭 코딩 글꼴
 
-# 설치하지 않음: docker-desktop, kiro(Claude Code로 일원화), ollama(검증 Agent 비교 단계), rectangle, 한글
+# 설치하지 않음: docker-desktop, ollama(검증 Agent 비교 단계), rectangle, 한글
 # MS Office는 SSD의 맥용 설치 파일로 손으로 설치 (볼륨 라이선스)
