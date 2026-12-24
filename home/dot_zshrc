@@ -1,0 +1,6 @@
+eval "$(mise activate zsh)"
+
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
+
+# ~/.local/bin (Hermes Agent 등). Hermes 설치 스크립트가 이 줄을 보고 rc를 고치지 않는다.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
