@@ -1,7 +1,7 @@
 #!/bin/bash
 # 맥 손 설정 확인 — mac-checklist.md의 H 항목을 기대값과 비교만 한다. 아무것도 바꾸지 않는다.
 # 사용: bash macos/check-manual.sh
-# 출력: OK(맞음) / 틀림(고칠 것) / 경고(공식 문서에 없는 방법이라 틀려도 실패로 세지 않음) / 눈(명령으로 못 보는 항목, 화면에서 확인)
+# 출력: OK(맞음) / 틀림(고칠 것) / 경고(공식 문서에 없는 방법이거나 H18처럼 나중에 넣어도 되는 항목이라 실패로 세지 않음) / 눈(명령으로 못 보는 항목, 화면에서 확인)
 # 끝 상태: 틀림이 0개면 0. 경고와 눈은 끝 상태에 넣지 않는다.
 
 set -uo pipefail
@@ -68,6 +68,12 @@ extra="$(sfltool dumpbtm 2>/dev/null | awk -v uid="Records for UID $(id -u) " '
     /^ *Identifier:/  { sub(/^ *Identifier: /, ""); if (d ~ /enabled, allowed/ && t !~ /spotlight|quicklook|dock tile/) print }' \
     | sort -u | comm -23 - <(grep -v '^#' "$allow" | sort -u))"
 if [ -z "$extra" ]; then ok "H16 로그인 항목이 허용 목록 안"; else bad "H16 허용 목록 밖 로그인 항목: $(echo $extra)"; fi
+# H18: 키체인에 kterm-api 항목이 있는지만 본다. -g·-w를 주지 않아 값은 읽지 않고, 출력도 버린다.
+if security find-generic-password -s kterm-api >/dev/null 2>&1; then
+    ok "H18 키체인에 kterm-api 있음"
+else
+    warn "H18 키체인에 kterm-api 없음. 넣기: security add-generic-password -a \"\$USER\" -s kterm-api -w"
+fi
 
 echo ""
 echo "틀림 ${fail}개, 경고 ${warns}개"
