@@ -28,7 +28,7 @@ README의 윈도우 절차(gh·git 설치, 로그인, `$HOME\dev\dotfiles`로 �
 | --- | --- | --- | --- | --- |
 | H1 | 정품 인증을 확인한다. 제품 키는 어떤 문서에도 적지 않는다 | 정품 인증 | Activation | 키 입력은 사람이 한다 |
 | H2 | Windows 업데이트를 모두 설치하고 다시 시작한다. "최신 상태"가 나올 때까지 반복한다 | Windows 업데이트 | Windows Update | 재시작이 여러 번 필요하다 |
-| H3 | 장치 암호화(Pro는 BitLocker)를 켠다. 복구 키는 비밀번호 관리자에 둔다 | 장치 암호화 | Device encryption | 24H2부터 Modern Standby 요건이 빠져 이 기기도 대상이다. TPM과 보안 부팅이 켜져 있어야 한다 |
+| H3 | 장치 암호화(Pro는 BitLocker)를 켠다. 복구 키는 비밀번호 관리자에 둔다 | 장치 암호화 | Device encryption | 24H2부터 Modern Standby 요건이 빠져 이 기기도 대상이다. TPM과 보안 부팅이 켜져 있어야 한다. 보안 부팅이 꺼져 있으면 이 순서로 켠다: 복구 키 확인 → BitLocker 보호 일시 중지 → BIOS에서 보안 부팅 켜기 → 보호 다시 켜기 → 관리자 PowerShell에서 `Confirm-SecureBootUEFI`가 `True`인지 확인 |
 | H4 | Windows Hello PIN을 설정한다. 지문·얼굴 인식 장치가 있는 기기면 함께 등록한다 | 로그인 옵션 | Sign-in options | Y540에는 지문 센서가 없어 PIN만 쓴다 |
 
 ## 2. 자동 설정
@@ -61,7 +61,7 @@ powershell -ExecutionPolicy Bypass -File windows\remove-apps.ps1 -Apply
 | H5 | Microsoft Defender 실시간 보호가 켜져 있는지 본다 | 바이러스 및 위협 방지 | 꺼져 있으면 다른 백신이 깔렸는지 본다 |
 | H6 | Lenovo Vantage에서 배터리 보호(Conservation) 모드를 켠다. 충전이 60% 안팎에서 멈춘다 | Vantage 앱의 전원 | 충전기를 꽂아 두는 보조기라 배터리 수명을 지킨다. 밖에 들고 나갈 때만 끈다 |
 | H7 | Chrome에 로그인하고 동기화를 켠다 | Chrome의 동기화 | — |
-| H8 | 볼트를 받는다: `gh repo clone CleverAIFox/vault "$HOME\dev\vault"`. Obsidian에서 그 폴더를 보관함으로 연다 | Obsidian의 보관함 열기 | 보기 전용. 여기서 고치지 않는다(쓰기는 맥의 Claude Code) |
+| H8 | 볼트를 받는다: `gh repo clone CleverAIFox/vault "$HOME\dev\vault"`. Obsidian에서 그 폴더를 보관함으로 연다 | Obsidian의 보관함 열기 | 보기 전용. 여기서 고치지 않는다(쓰기는 맥의 Claude Code). 최신으로 받을 때는 그 폴더에서 `git pull` |
 
 ## 4. 확인 (끝 판정)
 
