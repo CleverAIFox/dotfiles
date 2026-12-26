@@ -28,6 +28,7 @@ brew bundle --file macos/Brewfile
 mise install
 just setup
 just hermes
+just law-mcp
 ```
 
 | ID | 파일 | 내용 |
@@ -38,6 +39,7 @@ just hermes
 | Z1 | `home/dot_zshrc`, `home/dot_zprofile` | zsh 설정. `~/.local/bin` PATH 줄이 있어 Hermes 설치 스크립트가 rc를 고치지 않는다 |
 | Z2 | `home/dot_claude/modify_settings.json.tmpl` | `~/.claude/settings.json`에서 `instructionFiles`(`claude-md-or-agents-md`) 키 하나만 고정. 나머지 키는 그대로 둔다 |
 | E1 | `project.just`의 `hermes` | Hermes Agent CLI를 고정한 판으로 설치(브라우저·컴퓨터 사용 드라이버 제외), 함께 깔린 기본 플러그인 google·hermes-mobile-app-connector·qqbot·weixin 제거, 플러그인 자동 업데이트 끄기, `hermes curator pause`로 Skill 자동 정리 멈춤, `~/dev`의 aind·dotfiles·maat·vault를 `hermes skills trust`로 신뢰 등록. `just hermes`는 `chezmoi apply` 뒤에 한다 |
+| E2 | `project.just`의 `law-mcp` | Claude Code에 법제처 law-mcp를 사용자 범위로 연결한다. 이미 연결돼 있으면 건너뛴다 |
 
 ## 2. 손 설정 (스크립트 전)
 
@@ -80,6 +82,7 @@ bash macos/macos-settings.sh
 | H13 | `aws login`으로 로그인한다. AWS CLI 2.32 이상이어야 한다 | — | — | 계정 번호는 어디에도 붙여 넣지 않는다 |
 | H16 | 로그인 항목에서 쓰지 않는 앱을 끈다. 켜 둘 것은 `macos/login-items.txt`에 적는다 | 로그인 항목 | Login Items | 앱을 깔 때마다 늘어난다. 목록 밖 항목이 켜져 있으면 틀림 |
 | H18 | 온용어 API 키를 키체인에 넣는다: `security add-generic-password -a "$USER" -s kterm-api -w` (값은 묻는 창에 입력해 명령 기록에 남기지 않는다) | — | — | 키 입력. 아래 키 목록 참고 |
+| H19 | Obsidian(A6)에 vault 읽기용 새 보관함을 만들고 BRAT으로 Vault Readonly Sync를 설치한다. 절차와 토큰 만드는 법은 [vault `tools/readonly-sync/README.md`](https://github.com/CleverAIFox/vault/blob/main/tools/readonly-sync/README.md). iPhone에서도 같은 절차로 한다 | — | — | 앱 안 설정과 토큰 입력. `~/dev/vault`(작업용)를 보관함으로 열지 않는다 |
 
 ### 키 목록
 
@@ -89,6 +92,7 @@ bash macos/macos-settings.sh
 | --- | --- | --- | --- | --- |
 | H18 | 온용어 API 키 | 키체인 `kterm-api` | 2028-12-25 | 한 달 전(2028-11-25). 새 키를 받아 `security add-generic-password -U -a "$USER" -s kterm-api -w`로 바꿔 넣는다(`-U`는 있는 항목을 고친다). 발급처 「확인 필요」 |
 | H11 | gh 토큰 | 키체인 `gh:_refreshable:github.com`. gh가 만들고 고친다 | 접근 토큰은 gh가 스스로 갱신. 갱신 토큰 만료는 갱신 때마다 뒤로 밀린다(2026-12-26 `gh auth status`: 2027-06-26) | 갱신 토큰 만료 전에 `gh auth login` |
+| H19 | GitHub 토큰 `vault-readonly-sync`(선택, 공개 저장소 읽기 전용) | 기기마다 Obsidian 비밀 저장소 | 만들 때 1년 | 만료 전에 새로 만들어 바꿔 넣는다(vault README) |
 | H17 | Hermes 모델 제공자 API 키 | 아직 없다(H17 전. 2026-12-26 키체인과 `~/.hermes/.env`에 없음) | 「확인 필요」 | 「확인 필요」 |
 
 ## 5. 확인 (끝 판정)
