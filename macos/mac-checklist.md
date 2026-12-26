@@ -33,7 +33,7 @@ just law-mcp
 
 | ID | 파일 | 내용 |
 | --- | --- | --- |
-| B1–B11 | `macos/Brewfile` | 명령줄 도구 |
+| B1–B12 | `macos/Brewfile` | 명령줄 도구 |
 | A1–A8 | `macos/Brewfile` | 앱 |
 | R1–R6 | `home/dot_config/mise/config.toml` | 언어·도구 판 |
 | Z1 | `home/dot_zshrc`, `home/dot_zprofile` | zsh 설정. `~/.local/bin` PATH 줄이 있어 Hermes 설치 스크립트가 rc를 고치지 않는다 |
