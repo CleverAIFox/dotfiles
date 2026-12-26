@@ -52,6 +52,16 @@ hermes:
         fi
     done
 
+# Claude Code에 법제처 law-mcp를 사용자 범위로 연결한다(없을 때만). 근거: CleverAIFox/vault#38
+law-mcp:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if claude mcp get law-mcp >/dev/null 2>&1; then
+        echo "law-mcp가 이미 연결돼 있습니다."
+    else
+        claude mcp add --scope user --transport http law-mcp https://www.law.go.kr/lawmcp
+    fi
+
 # 맥 끝 판정: check-manual.sh가 틀림 0개이고 H1·H9를 화면에서 확인했으면 #4의 맥 체크박스를 체크한다
 check-mac:
     #!/usr/bin/env bash
