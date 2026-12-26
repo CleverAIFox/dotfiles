@@ -72,7 +72,7 @@ if [ -z "$extra" ]; then ok "H16 로그인 항목이 허용 목록 안"; else ba
 if security find-generic-password -s kterm-api >/dev/null 2>&1; then
     ok "H18 키체인에 kterm-api 있음"
 else
-    warn "H18 키체인에 kterm-api 없음. 넣기: security add-generic-password -a \"\$USER\" -s kterm-api -w"
+    warn "H18 키체인에 kterm-api 없음. 넣기: just secret set kterm-api"
 fi
 
 echo ""

@@ -81,16 +81,16 @@ bash macos/macos-settings.sh
 | H17 | `hermes setup`으로 모델과 키를 설정한다(E1 다음). 모델 제공자를 직접 지정한다(중국 모델 제외). API 키는 키체인에만 둔다 | — | — | 계정·키 입력 |
 | H13 | `aws login`으로 로그인한다. AWS CLI 2.32 이상이어야 한다 | — | — | 계정 번호는 어디에도 붙여 넣지 않는다 |
 | H16 | 로그인 항목에서 쓰지 않는 앱을 끈다. 켜 둘 것은 `macos/login-items.txt`에 적는다 | 로그인 항목 | Login Items | 앱을 깔 때마다 늘어난다. 목록 밖 항목이 켜져 있으면 틀림 |
-| H18 | 온용어 API 키를 키체인에 넣는다: `security add-generic-password -a "$USER" -s kterm-api -w` (값은 묻는 창에 입력해 명령 기록에 남기지 않는다) | — | — | 키 입력. 아래 키 목록 참고 |
-| H19 | Obsidian(A6)에 vault 읽기용 새 보관함을 만들고 BRAT으로 Vault Readonly Sync를 설치한다. 절차와 토큰 만드는 법은 [vault `tools/readonly-sync/README.md`](https://github.com/CleverAIFox/vault/blob/main/tools/readonly-sync/README.md). iPhone에서도 같은 절차로 한다 | — | — | 앱 안 설정과 토큰 입력. `~/dev/vault`(작업용)를 보관함으로 열지 않는다 |
+| H18 | `just setup`이 끝에 보여 주는 비밀값 목록(`secrets.txt`)에서 키체인에 없는 항목을 `just secret set <이름>`으로 넣는다. 지금은 온용어 API 키 `kterm-api` 하나다. 값은 `security`가 묻는 창에 입력해 명령 기록에 남기지 않는다 | — | — | 키 입력. 아래 키 목록 참고 |
+| H19 | Obsidian(A6)은 vault 저장소를 보는 데만 쓴다(사용자 결정). Vault Readonly Sync로 받은 읽기용 보관함만 연다. 다른 저장소와 작업 폴더 `~/dev/vault`는 보관함으로 열지 않는다. 설치 절차와 토큰 만드는 법은 [vault `tools/readonly-sync/README.md`](https://github.com/CleverAIFox/vault/blob/main/tools/readonly-sync/README.md). iPhone도 같은 절차로 한다 | — | — | 앱 안 설정과 토큰 입력 |
 
 ### 키 목록
 
-키 값은 어디에도 적지 않는다. 이름과 만료만 적는다. 갱신일이 오면 새 키를 받아 같은 이름으로 바꿔 넣고 이 표의 만료를 고친다.
+키 값은 어디에도 적지 않는다. 키체인에 `just secret`으로 넣는 비밀값의 이름, 용도, 재발급 방법은 [`secrets.txt`](../secrets.txt)에 있고, 이 표에는 만료와 갱신일만 적는다. gh 토큰처럼 도구가 스스로 관리하는 키와 키체인 밖에 두는 키는 이 표에만 적는다. 갱신일이 오면 새 키를 받아 같은 이름으로 바꿔 넣고 이 표의 만료를 고친다.
 
 | 항목 | 키 | 둔 곳·이름 | 만료 | 갱신 |
 | --- | --- | --- | --- | --- |
-| H18 | 온용어 API 키 | 키체인 `kterm-api` | 2028-12-25 | 한 달 전(2028-11-25). 새 키를 받아 `security add-generic-password -U -a "$USER" -s kterm-api -w`로 바꿔 넣는다(`-U`는 있는 항목을 고친다). 발급처 「확인 필요」 |
+| H18 | 온용어 API 키 | 키체인 `kterm-api` | 2028-12-25 | 한 달 전(2028-11-25). 재발급은 `secrets.txt` |
 | H11 | gh 토큰 | 키체인 `gh:_refreshable:github.com`. gh가 만들고 고친다 | 접근 토큰은 gh가 스스로 갱신. 갱신 토큰 만료는 갱신 때마다 뒤로 밀린다(2026-12-26 `gh auth status`: 2027-06-26) | 갱신 토큰 만료 전에 `gh auth login` |
 | H19 | GitHub 토큰 `vault-readonly-sync`(선택, 공개 저장소 읽기 전용) | 기기마다 Obsidian 비밀 저장소 | 만들 때 1년 | 만료 전에 새로 만들어 바꿔 넣는다(vault README) |
 | H17 | Hermes 모델 제공자 API 키 | 아직 없다(H17 전. 2026-12-26 키체인과 `~/.hermes/.env`에 없음) | 「확인 필요」 | 「확인 필요」 |
