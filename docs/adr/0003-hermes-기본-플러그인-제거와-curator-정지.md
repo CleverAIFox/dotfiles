@@ -42,6 +42,7 @@ Hermes v1.0.8 소스 설치는 끝에 카탈로그의 기본 플러그인 google
 - 기본 플러그인 설치 시점과 한 번만 까는 규칙: `hermes_cli/default_plugins.py` 모듈 설명 "a user who removes or disables a default plugin keeps that choice through every later update" (v1.0.8, 커밋 `a6a7059`)
 - remove의 동작: `hermes_cli/plugins_cmd_remove.py` `cmd_remove` (같은 커밋)
 - curator 명령: `hermes curator --help` (같은 판)
+- 근거 노트: 없음. 자료 노트 이슈 CleverAIFox/vault#178
 - 사용자 승인: 2026-12-27 (#38)
 
 ## 면접 한 문장
