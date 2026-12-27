@@ -59,3 +59,9 @@ repos:
         language: system
         pass_filenames: false
         files: ^(macos/restore\.sh|tests/restore\.sh)$
+      - id: hermes-bench
+        name: hermes-bench 문장 나누기·헤더 시험
+        entry: python3 -I tests/hermes_bench_test.py
+        language: system
+        pass_filenames: false
+        files: ^(scripts/hermes-bench/bench\.py|tests/hermes_bench_test\.py)$

@@ -87,8 +87,48 @@ def on_token(kind):
         S["phase"] = "생각" if kind == "think" else "답 쓰기"
 
 
-# 숫자·괄호 앞의 마침표(Art. 4, 제3조. (1))에서는 문장을 끊지 않는다(v1에서 "Art."가 문장으로 세져 오판했다).
-SENT = re.compile(r"(?<=[.!?。])\s+(?=[^\d(\s])|\n+")
+END_MARKS = ".!?。"
+
+
+def split_sentences(text):
+    """글을 문장으로 나눈다. 마지막 조각은 아직 끝나지 않은 문장이다.
+
+    끊는 곳: 문장 부호(.!?。) 뒤의 공백 묶음(바로 뒤가 숫자·여는 괄호·공백이 아닐 때), 그리고 줄바꿈 묶음.
+    숫자·괄호 앞의 마침표(Art. 4, 제3조. (1))에서는 끊지 않는다(v1에서 "Art."가 문장으로 세져 오판했다).
+    전에는 정규식 (?<=[.!?。])\\s+(?=[^\\d(\\s])|\\n+ 로 나눴다. 같은 결과를 글자 수에 비례하는 시간에 내는 반복문으로 낸다
+    (CodeQL py/polynomial-redos 경보, #43). 공백·숫자 판정은 str.isspace·str.isdecimal이며 정규식 \\s·\\d와 같다.
+    """
+    parts, start, p, n = [], 0, 0, len(text)
+    while p < n:
+        end = None
+        if p > 0 and text[p - 1] in END_MARKS:
+            q = p
+            while q < n and text[q].isspace():
+                q += 1
+            if p < q < n and not (text[q].isdecimal() or text[q] == "("):
+                end = q
+        if end is None and text[p] == "\n":
+            end = p
+            while end < n and text[end] == "\n":
+                end += 1
+        if end is None:
+            p += 1
+            continue
+        parts.append(text[start:p])
+        start = p = end
+    parts.append(text[start:])
+    return parts
+
+
+def clean_headers(items, skip=()):
+    """보낼 헤더만 고른다. skip에 든 이름(소문자)과, 이름이나 값에 줄바꿈(\\r, \\n)이 든 헤더는 뺀다(헤더 분할 방지, #43)."""
+    out = []
+    for k, v in items:
+        name, value = k.replace("\n", "").replace("\r", ""), v.replace("\n", "").replace("\r", "")
+        if name != k or value != v or name.lower() in skip:
+            continue
+        out.append((name, value))
+    return out
 
 
 class Repeat:
@@ -100,7 +140,7 @@ class Repeat:
 
     def feed(self, text):
         self.buf += text
-        parts = SENT.split(self.buf)
+        parts = split_sentences(self.buf)
         self.buf = parts.pop()
         for p in parts:
             key = re.sub(r"\s+", " ", p).strip(" |-*#>`")
@@ -141,7 +181,7 @@ class Proxy(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(n) if n else None
         gen = self.command == "POST" and self.path in ("/api/chat", "/v1/chat/completions", "/api/generate")
         up = http.client.HTTPConnection("127.0.0.1", UP_PORT, timeout=None)
-        hdrs = {k: v for k, v in self.headers.items() if k.lower() not in ("host", "content-length", "connection")}
+        hdrs = dict(clean_headers(self.headers.items(), ("host", "content-length", "connection")))
         up.request(self.command, self.path, body=body, headers=hdrs)
         if gen:
             with lock:
@@ -151,9 +191,8 @@ class Proxy(http.server.BaseHTTPRequestHandler):
                     S["req_start"] = now()
         r = up.getresponse()
         self.send_response(r.status)
-        for k, v in r.getheaders():
-            if k.lower() not in ("transfer-encoding", "content-length", "connection"):
-                self.send_header(k, v)
+        for k, v in clean_headers(r.getheaders(), ("transfer-encoding", "content-length", "connection")):
+            self.send_header(k, v)
         self.send_header("Transfer-Encoding", "chunked")
         self.end_headers()
         if self.command == "HEAD" or r.status in (204, 304):
