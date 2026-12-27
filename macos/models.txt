@@ -1,0 +1,4 @@
+# 로컬 모델 목록. `just models`가 받는다. 한 줄에 하나(ollama 이름).
+# 둘 이상의 프로젝트가 쓰는 모델만 적는다. 중국 모델은 쓰지 않는다(사용자 결정).
+# gemma4:12b-it-qat: ptah 가사 다듬기(ptah ADR-0002), maat 판정자(maat ADR-0004)
+gemma4:12b-it-qat

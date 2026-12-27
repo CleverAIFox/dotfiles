@@ -15,7 +15,7 @@ brew "jq"           # B8 JSON 가공
 brew "bash"         # B10 macOS 기본 bash는 3.2라 연관 배열(declare -A)이 없다. 하토르 tools/*.sh가 bash 4+를 쓴다
 brew "ffmpeg"       # B11 하토르 오디오 디코더와 그 시험이 쓴다
 brew "graphviz"     # B9 하토르 제안서 그림 렌더러(dot). 판은 하토르 RENDERERS 못과 맞아야 한다 (D-0483)
-brew "ollama"       # B12 로컬 모델 서버(Hermes 자료 탐색 시험). 앱(cask ollama-app)은 스스로 갱신해서 쓰지 않는다
+brew "ollama"       # B12 로컬 모델 서버(Hermes 자료 탐색 시험, ptah 가사, maat 판정자). 모델 목록은 models.txt. 앱(cask ollama-app)은 스스로 갱신해서 쓰지 않는다
 
 # ── 앱 (C-3) ──
 cask "ghostty"                  # A1 터미널

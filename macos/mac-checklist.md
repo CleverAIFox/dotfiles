@@ -21,15 +21,15 @@
 
 ## 1. 설치 (자동)
 
-README의 맥 절차(Homebrew, gh 로그인, chezmoi로 저장소 받기)를 끝낸 뒤 `~/dev/dotfiles`에서:
+README의 한 줄(`macos/restore.sh`)을 붙여 넣는다. 아래를 차례로 하고, 이미 된 단계는 지나간다. 멈추면 고친 뒤 같은 줄을 다시 붙여 넣는다.
 
-```bash
-brew bundle --file macos/Brewfile
-mise install
-just setup
-just hermes
-just law-mcp
-```
+1. Homebrew, GitHub 로그인, chezmoi로 이 저장소 받기
+2. `brew bundle --file macos/Brewfile`, `mise install`
+3. aind `repos.txt`의 저장소 받기, 저장소마다 `just setup`
+4. `just hermes`, `just law-mcp`
+5. `just models`(`macos/models.txt`의 로컬 모델)
+6. `bash macos/macos-settings.sh`
+7. `just up`이 있는 저장소마다 `just up`. 실패한 저장소는 끝에 모아 알린다(Ptah는 SSD를 꽂고 다시)
 
 | ID | 파일 | 내용 |
 | --- | --- | --- |
@@ -38,8 +38,9 @@ just law-mcp
 | R1–R6 | `home/dot_config/mise/config.toml` | 언어·도구 판 |
 | Z1 | `home/dot_zshrc`, `home/dot_zprofile` | zsh 설정. `~/.local/bin` PATH 줄이 있어 Hermes 설치 스크립트가 rc를 고치지 않는다 |
 | Z2 | `home/dot_claude/modify_settings.json.tmpl` | `~/.claude/settings.json`에서 `instructionFiles`(`claude-md-or-agents-md`) 키 하나만 고정. 나머지 키는 그대로 둔다 |
-| E1 | `project.just`의 `hermes` | Hermes Agent CLI를 고정한 판으로 설치(브라우저·컴퓨터 사용 드라이버 제외), 함께 깔린 기본 플러그인 google·hermes-mobile-app-connector·qqbot·weixin 제거, 플러그인 자동 업데이트 끄기, `hermes curator pause`로 Skill 자동 정리 멈춤, `~/dev`의 aind·dotfiles·maat·vault를 `hermes skills trust`로 신뢰 등록. `just hermes`는 `chezmoi apply` 뒤에 한다 |
+| E1 | `project.just`의 `hermes` | Hermes Agent CLI를 고정한 판으로 설치(브라우저·컴퓨터 사용 드라이버 제외), 함께 깔린 기본 플러그인 google·hermes-mobile-app-connector·qqbot·weixin 제거, 플러그인 자동 업데이트 끄기, `hermes curator pause`로 Skill 자동 정리 멈춤, `~/dev`의 aind·dotfiles·maat·ptah·vault를 `hermes skills trust`로 신뢰 등록. `just hermes`는 `chezmoi apply` 뒤에 한다 |
 | E2 | `project.just`의 `law-mcp` | Claude Code에 법제처 law-mcp를 사용자 범위로 연결한다. 이미 연결돼 있으면 건너뛴다 |
+| E3 | `macos/models.txt`, `project.just`의 `models` | 둘 이상의 프로젝트가 쓰는 로컬 모델을 받는다. 이미 있으면 건너뛰고, ollama 서버가 꺼져 있으면 받는 동안만 켠다 |
 
 ## 2. 손 설정 (스크립트 전)
 
