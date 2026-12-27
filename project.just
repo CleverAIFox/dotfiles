@@ -14,12 +14,14 @@
 #     기록한다. 기록된 플러그인은 다시 깔지 않으므로 `hermes plugins remove`로 지우면 그대로 남는다
 #     (hermes_cli/default_plugins.py 모듈 설명). remove는 없는 플러그인에 실패하므로 폴더가 있을 때만 지운다.
 # Skill 자동 정리(curator)는 `hermes curator pause`로 멈춘다. 결정: docs/adr/0003-hermes-기본-플러그인-제거와-curator-정지.md
+# Skill 변경 승인: skills.write_approval을 기본 프로필과 ~/.hermes/profiles/의 모든 프로필에서 켠다.
+#     프로필마다 config.yaml이 따로 있다. 결정과 한계: docs/adr/0004-hermes-자료-탐색-범위-한정.md
 # 모델·키 설정은 뒤에 `hermes setup`으로 직접 한다(체크리스트 H17).
 hermes_commit := "a6a705983d77be85fa50121eb5f7768f4f6c321d"  # v1.0.8
 hermes_install_sha256 := "4ce214a9ab9b862c1c950f2fa7fc5cb7d8da4e62fae82e3f775e82ce8ed0265c"
 hermes_unwanted_plugins := "google hermes-mobile-app-connector qqbot weixin"
 
-# Hermes Agent CLI 설치(없을 때만, 판 고정), 기본 플러그인 일부 제거, 플러그인 자동 업데이트·Skill 자동 정리 끄기, ~/dev 저장소 Skill 신뢰 등록
+# Hermes Agent CLI 설치(없을 때만, 판 고정), 기본 플러그인 일부 제거, 플러그인 자동 업데이트·Skill 자동 정리 끄기, Skill 변경 승인 켜기, ~/dev 저장소 Skill 신뢰 등록
 hermes:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -43,6 +45,12 @@ hermes:
     done
     hermes plugins auto-update off
     hermes curator pause
+    hermes config set skills.write_approval true
+    for d in "${HERMES_HOME:-$HOME/.hermes}"/profiles/*/; do
+        if [[ -f "$d/config.yaml" ]]; then
+            hermes -p "$(basename "$d")" config set skills.write_approval true
+        fi
+    done
     for r in aind dotfiles maat ptah vault; do
         d="$HOME/dev/$r"
         if [[ -d "$d/.git" ]]; then
