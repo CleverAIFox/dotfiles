@@ -45,6 +45,7 @@ decision-makers: CleverAIFox
 - 본체 업데이트 확인은 읽기만 한다: `hermes_cli/source_check.py` 머리 주석 "No fetch, lock repair, or Git writes" (같은 커밋)
 - 플러그인 자동 적용 기본값과 끄는 명령: `hermes_cli/plugins_cadence.py`, `hermes_cli/config_defaults.py` (같은 커밋)
 - Refs #5
+- 사용자 승인: 2026-12-27 (#38)
 
 ## 면접 한 문장
 
