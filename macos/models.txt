@@ -2,3 +2,5 @@
 # 둘 이상의 프로젝트가 쓰는 모델만 적는다. 중국 모델은 쓰지 않는다(사용자 결정).
 # gemma4:12b-it-qat: ptah 가사 다듬기(ptah ADR-0002), maat 판정자(maat ADR-0004)
 gemma4:12b-it-qat
+# gpt-oss:20b(ollama list 기준 13 GB): ptah 가사 판정(ptah ADR-0002, 고친 모델과 다른 회사의 모델), maat 판정자
+gpt-oss:20b
