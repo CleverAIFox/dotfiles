@@ -53,3 +53,9 @@ repos:
         language: system
         pass_filenames: false
         files: ^(home/dot_claude/|tests/claude-settings\.sh$)
+      - id: restore
+        name: macos/restore.sh 시험
+        entry: bash tests/restore.sh
+        language: system
+        pass_filenames: false
+        files: ^(macos/restore\.sh|tests/restore\.sh)$

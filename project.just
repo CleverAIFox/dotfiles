@@ -43,7 +43,7 @@ hermes:
     done
     hermes plugins auto-update off
     hermes curator pause
-    for r in aind dotfiles maat vault; do
+    for r in aind dotfiles maat ptah vault; do
         d="$HOME/dev/$r"
         if [[ -d "$d/.git" ]]; then
             hermes skills trust "$d"
@@ -51,6 +51,25 @@ hermes:
             echo "건너뜀: $d 가 없습니다."
         fi
     done
+
+# macos/models.txt의 로컬 모델 받기(없는 것만). 서버가 꺼져 있으면 받는 동안만 켠다
+models:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! ollama list >/dev/null 2>&1; then
+        ollama serve >/dev/null 2>&1 &
+        trap 'kill %1' EXIT
+        for _ in $(seq 1 30); do ollama list >/dev/null 2>&1 && break; sleep 1; done
+    fi
+    have="$(ollama list | awk 'NR > 1 {print $1}')"
+    while read -r model _ <&3; do
+        case "$model" in ''|'#'*) continue ;; esac
+        if grep -qxF "$model" <<<"$have"; then
+            echo "있음: $model"
+        else
+            ollama pull "$model"
+        fi
+    done 3< macos/models.txt
 
 # Claude Code에 법제처 law-mcp를 사용자 범위로 연결한다(없을 때만). 근거: CleverAIFox/vault#38
 law-mcp:

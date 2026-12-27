@@ -19,13 +19,10 @@
 ### 맥
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install gh chezmoi
-gh auth login
-chezmoi init --source ~/dev/dotfiles --apply CleverAIFox
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/CleverAIFox/dotfiles/main/macos/restore.sh)"
 ```
 
-`chezmoi init`은 이 저장소를 `~/dev/dotfiles`에 받고 `home/`의 파일을 집 폴더에 놓는다. 이후 chezmoi는 이 폴더를 원본으로 쓴다. 다음은 [macos/mac-checklist.md](macos/mac-checklist.md).
+[macos/restore.sh](macos/restore.sh)가 Homebrew, GitHub 로그인, chezmoi로 이 저장소 받기, 앱과 도구 설치, aind `repos.txt`의 저장소 받기와 `just setup`, Hermes와 law-mcp, 로컬 모델, 맥 설정, 저장소마다 `just up`(있는 저장소만)을 차례로 한다. 멈추면 고친 뒤 같은 줄을 다시 붙여 넣으면 남은 것부터 한다. 결정: [docs/adr/0005-한-줄-복구.md](docs/adr/0005-한-줄-복구.md). 다음은 [macos/mac-checklist.md](macos/mac-checklist.md)의 2절.
 
 ### 윈도우
 
