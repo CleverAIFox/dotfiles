@@ -1,6 +1,9 @@
 """Hermes(gemma4:12b) 시험 다시 재기 (#33). 시간 상한 없이 끝까지 재고, 끝난 회차는 건너뛰며 이어 한다.
 
-쓰는 법: caffeinate -i python3 -I scripts/hermes-bench/bench.py   (저장소 뿌리에서. 결과는 .tmp/hermes/)
+쓰는 법: caffeinate -i python3 -I scripts/hermes-bench/bench.py [묶음...]   (저장소 뿌리에서. 결과는 .tmp/hermes/)
+묶음: nothink, think, rec, task. 주지 않으면 모두. 예: rec만 재려면 `... bench.py rec`.
+rec: Gemma 4 모델 카드 권장 설정(temperature 1.0, top_p 0.95, top_k 64)으로 생각 켬 5번. seed는 회차마다 다르다.
+보관: 회차가 끝날 때마다 결과·진행률·답 전문을 .bench/hermes/에도 복사한다(just sync가 .tmp/를 지운다).
 입력: 같은 폴더의 prompt.txt(속도 입력, 4,264토큰), tasks.md(탐색 과제와 정답). 결과 폴더를 바꾸려면 HERMES_BENCH_DIR.
 
 구성
@@ -37,9 +40,18 @@ UP_PORT, PROXY_PORT = 11436, 11434
 MODEL = "gemma4:12b"
 LOOP_LIMIT = 20
 
-RUNS = [(f"speed-nothink-{i}", "speed", False) for i in range(1, 6)]
-RUNS += [(f"speed-think-{i}", "speed", True) for i in range(1, 6)]
-RUNS += [(f"t{n}", "task", n) for n in (1, 2, 3)]
+ARCHIVE = os.path.join(HERE, "..", "..", ".bench", "hermes")
+GREEDY = {"temperature": 0}
+# Gemma 4 모델 카드 권장값: https://ai.google.dev/gemma/docs/core/model_card_4 (2026-12-27 #33 댓글)
+RECOMMENDED = {"temperature": 1.0, "top_p": 0.95, "top_k": 64}
+GROUPS = {
+    "nothink": [(f"speed-nothink-{i}", "speed", (False, GREEDY)) for i in range(1, 6)],
+    "think": [(f"speed-think-{i}", "speed", (True, GREEDY)) for i in range(1, 6)],
+    "rec": [(f"speed-think-rec-{i}", "speed", (True, dict(RECOMMENDED, seed=20261227 + i))) for i in range(1, 6)],
+    "task": [(f"t{n}", "task", n) for n in (1, 2, 3)],
+}
+_pick = sys.argv[1:] or list(GROUPS)
+RUNS = [r for g in _pick for r in GROUPS[g]]
 
 lock = threading.Lock()
 S = {}  # 지금 회차 상태
@@ -338,10 +350,11 @@ def progress_loop():
             f.write(line + "\n")
 
 
-def speed_run(think):
+def speed_run(arg):
+    think, sampling = arg
     prompt = open(os.path.join(HERE, "prompt.txt"), encoding="utf-8").read()
     body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}], "stream": True,
-                       "think": think, "options": {"num_ctx": 65536, "temperature": 0}, "keep_alive": "30m"}).encode()
+                       "think": think, "options": dict({"num_ctx": 65536}, **sampling), "keep_alive": "30m"}).encode()
     req = urllib.request.Request(f"http://127.0.0.1:{PROXY_PORT}/api/chat", body, {"Content-Type": "application/json"})
     final, think_t, text = {}, [], []
     with urllib.request.urlopen(req, timeout=None) as r:
@@ -363,6 +376,9 @@ def speed_run(think):
         "tok_per_s": round(ev / (final["eval_duration"] / 1e9), 1) if final.get("eval_duration") else None,
         "load_s": round(final.get("load_duration", 0) / 1e9, 2),
         "done_reason": final.get("done_reason"),
+        "options": sampling,
+        "think_tokens_stream": sum(1 for x in think_t if x),
+        "content_tokens_stream": sum(1 for x in text if x),
     }, "".join(think_t), "".join(text)
 
 
@@ -408,6 +424,16 @@ def therm():
     return subprocess.run(["pmset", "-g", "therm"], capture_output=True, text=True).stdout.strip().replace("\n", " ; ")
 
 
+def archive(rid):
+    """결과·진행률·이번 회차 답 전문을 .bench/hermes/에 복사한다."""
+    import shutil
+    os.makedirs(os.path.join(ARCHIVE, "out"), exist_ok=True)
+    for src, dst in ((RESULTS, "results.jsonl"), (PROGRESS, "progress.log"),
+                     (os.path.join(OUT, rid + ".txt"), os.path.join("out", rid + ".txt"))):
+        if os.path.exists(src):
+            shutil.copyfile(src, os.path.join(ARCHIVE, dst))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     if os.path.exists(RESULTS):
@@ -450,7 +476,7 @@ def main():
             if st["loop"]:
                 status = "무한 반복"
             total = now() - st["t0"]
-            r = {"id": rid, "kind": kind, "think": arg if kind == "speed" else None, "status": status,
+            r = {"id": rid, "kind": kind, "think": arg[0] if kind == "speed" else None, "status": status,
                  "loop": st["loop"], "error": err, "start": start, "end": time.strftime("%Y-%m-%d %H:%M:%S"),
                  "total_s": round(total, 1),
                  "first_token_s": round(st["first_token"], 2) if st["first_token"] is not None else None,
@@ -466,6 +492,7 @@ def main():
             with open(RESULTS, "a", encoding="utf-8") as f:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
             done[rid] = r
+            archive(rid)
             with open(PROGRESS, "a", encoding="utf-8") as f:
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} | 끝: {rid} {status} {fmt(total)} "
                         f"tok/s={r.get('tok_per_s')} 첫글자={r['first_char_s']}s 메모리={r['peak_ollama_mb']}MB\n")
