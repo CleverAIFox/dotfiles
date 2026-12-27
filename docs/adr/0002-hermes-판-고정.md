@@ -44,6 +44,7 @@ decision-makers: CleverAIFox
 - 설치 스크립트 옵션과 rc 처리: `scripts/install.sh`의 인자 처리와 `wire_shell_path` (v1.0.8, 커밋 `a6a7059`, 2026-12-24 확인)
 - 본체 업데이트 확인은 읽기만 한다: `hermes_cli/source_check.py` 머리 주석 "No fetch, lock repair, or Git writes" (같은 커밋)
 - 플러그인 자동 적용 기본값과 끄는 명령: `hermes_cli/plugins_cadence.py`, `hermes_cli/config_defaults.py` (같은 커밋)
+- 근거 노트: [「Hermes Agent 설치」](https://github.com/CleverAIFox/vault/blob/main/60-sources/Hermes%20Agent%20%EC%84%A4%EC%B9%98.md)
 - Refs #5
 - 사용자 승인: 2026-12-27 (#38)
 
