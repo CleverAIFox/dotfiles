@@ -65,7 +65,7 @@ Hermes Agent research 프로필을 로컬 gemma4:12b(Ollama)로 돌려 자료 �
 - Skill 변경 승인과 그 한계: [Hermes Skills 문서](https://hermesagent.com/docs/user-guide/features/skills) "Gating agent skill writes (`skills.write_approval`)" 절 "It doesn't cover direct edits of skill files by the generic file tools or the terminal." (2026-12-27 확인). 소스: `approval/write_approval.py` (v1.0.8, 커밋 `a6a7059`)
 - 개선 제안 비교: CleverAIFox/aind#115
 - Gemma 4 권장 설정: https://ai.google.dev/gemma/docs/core/model_card_4 (#33 댓글에서 사용자가 근거로 듦, 2026-12-27)
-- 근거 노트: [「Hermes Agent Skills」](https://github.com/CleverAIFox/vault/blob/main/60-sources/Hermes%20Agent%20Skills.md). Gemma 4 권장 설정은 노트 없음, 자료 노트 이슈 CleverAIFox/vault#178
+- 근거 노트: [「Hermes Agent Skills」](https://github.com/CleverAIFox/vault/blob/main/60-sources/Hermes%20Agent%20Skills.md). Gemma 4 권장 설정: [「Gemma 4 모델 카드(Google)」](https://github.com/CleverAIFox/vault/blob/main/60-sources/Gemma%204%20%EB%AA%A8%EB%8D%B8%20%EC%B9%B4%EB%93%9C%28Google%29.md)
 - Refs #33, #38
 
 ## 면접 한 문장
