@@ -56,7 +56,7 @@ if [ "$MODE" = apply ]; then
 fi
 
 # ── S3 방화벽 켬 ──
-FW=/usr/libexec/ApplicationFirewall/socketfilterfw
+FW="${FW_BIN:-/usr/libexec/ApplicationFirewall/socketfilterfw}"  # FW_BIN·PAM_DIR은 tests/macos-settings.sh가 바꾼다
 if [ "$MODE" = check ]; then
   if "$FW" --getglobalstate | grep -qi "enabled"; then ok "방화벽 켜짐"; else bad "방화벽 꺼짐"; fi
 else
@@ -65,11 +65,12 @@ fi
 
 # ── S5 터미널 sudo를 Touch ID로 ──
 # Apple이 제공하는 템플릿(/etc/pam.d/sudo_local.template)의 주석을 푼다. 이 파일은 macOS 업데이트에도 유지된다.
+PAM="${PAM_DIR:-/etc/pam.d}"
 if [ "$MODE" = check ]; then
-  if grep -qE '^auth[[:space:]].*pam_tid' /etc/pam.d/sudo_local 2>/dev/null; then ok "sudo Touch ID"; else bad "sudo Touch ID 미설정"; fi
+  if grep -qE '^auth[[:space:]].*pam_tid' "$PAM/sudo_local" 2>/dev/null; then ok "sudo Touch ID"; else bad "sudo Touch ID 미설정"; fi
 else
-  if ! grep -qE '^auth[[:space:]].*pam_tid' /etc/pam.d/sudo_local 2>/dev/null; then
-    sed -e 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local >/dev/null
+  if ! grep -qE '^auth[[:space:]].*pam_tid' "$PAM/sudo_local" 2>/dev/null; then
+    sed -e 's/^#auth/auth/' "$PAM/sudo_local.template" | sudo tee "$PAM/sudo_local" >/dev/null
   fi
 fi
 
@@ -139,6 +140,16 @@ pset -c womp 0   # 배터리일 때는 원래 꺼져 있다
 
 # ── M7 화면 보호기 안 씀 ──
 dset -currentHost com.apple.screensaver idleTime -int 0
+
+# ── A2 OrbStack을 로그인할 때 켠다 (재부팅 뒤 DB 컨테이너가 뜨게, dotfiles#36) ──
+# OrbStack 자체 설정이다. 켜 두면 macOS 로그인 항목에 2.dev.kdrag0n.MacVirt로 나타난다(login-items.txt).
+# 컨테이너가 다시 뜨는 것은 저장소마다의 restart 정책이다(maat#116).
+if [ "$MODE" = check ]; then
+  cur="$(orbctl config show 2>/dev/null | awk '$1 == "app.start_at_login:" {print $2}')"
+  if [ "$cur" = true ]; then ok "OrbStack 로그인할 때 켜짐"; else bad "OrbStack 로그인할 때 안 켜짐 (${cur:-(없음)})"; fi
+else
+  orbctl config set app.start_at_login true
+fi
 
 if [ "$MODE" = check ]; then
   echo ""
