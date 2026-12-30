@@ -24,6 +24,8 @@
 
 [macos/restore.sh](macos/restore.sh)가 Homebrew, GitHub 로그인, chezmoi로 이 저장소 받기, 앱과 도구 설치, aind `repos.txt`의 저장소 받기와 `just setup`, Hermes와 law-mcp, 로컬 모델, 맥 설정, 저장소마다 `just up`(있는 저장소만)을 차례로 한다. 멈추면 고친 뒤 같은 줄을 다시 붙여 넣으면 남은 것부터 한다. 결정: [docs/adr/0005-한-줄-복구.md](docs/adr/0005-한-줄-복구.md). 다음은 [macos/mac-checklist.md](macos/mac-checklist.md)의 2절.
 
+확인: 2026-12-30 이 맥에서 두 번 돌렸다. 첫 번째가 brew 패키지 다섯 개(git, mise, chezmoi, awscli, ollama)와 obsidian을 올렸고, 두 번째에서 brew·cask·mise 판, 로컬 모델, chezmoi 차이, 저장소 상태, 맥 설정이 바뀌지 않았다. 빈 맥 시험은 다음 포맷 때 한다(dotfiles#36).
+
 ### 윈도우
 
 관리자 PowerShell에서:

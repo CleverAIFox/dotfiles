@@ -68,6 +68,7 @@ bash macos/macos-settings.sh
 | S5 | sudo에 Touch ID 사용 (H3 다음) |
 | F1–F5, F7, F8, F10 | 화면, Finder, Dock, 자동 수정, 키 반복, 백틱, 스크린샷, 트랙패드 |
 | M1, M2, M5, M7 | 저전력, 디스플레이 끄기, 네트워크 깨우기, 화면 보호기 |
+| A2 | OrbStack을 로그인할 때 켠다(`orbctl config set app.start_at_login true`). 재부팅 뒤 DB 컨테이너가 뜨게 한다 |
 
 키 반복과 백틱은 로그아웃 후 다시 로그인해야 적용된다.
 
